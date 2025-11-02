@@ -1,0 +1,81 @@
+# Hallucination Delay Framework - Default Configuration
+
+# Flash Summarizer Settings
+flash:
+  interval_turns: 2              # Summarize every N turns
+  resummary_interval: 2          # Full resummarization every N intervals
+  model: "qwen3:1.7b"                # Model name for flash summarizer
+  provider: "ollama"             # ollama | openai | anthropic
+  context_limit_tokens: 2048     # Maximum tokens for flash model context
+  max_summary_tokens: 300        # Maximum tokens per summary
+
+# Hallucination Detector Settings
+detector:
+  interval_turns: 3              # Check for hallucinations every N turns
+  entropy_threshold: 2.5         # Threshold for entropy-based detection
+  consistency_threshold: 0.7     # Similarity threshold for self-consistency
+  enable_entropy: true           # Enable entropy-based detection
+  enable_consistency: true       # Enable metamorphic consistency checks
+  enable_internal_probes: false  # Enable internal representation probes (advanced)
+  num_consistency_samples: 3     # Number of samples for consistency check
+  weights:
+    entropy: 0.6                 # Weight for entropy signal
+    consistency: 0.4             # Weight for consistency signal
+
+# Main LLM Settings
+main:
+  model: "qwen2.5"                # Main conversation model
+  provider: "ollama"             # ollama | openai | anthropic | bedrock
+  temperature: 0.7               # Generation temperature
+  max_tokens: 999999             # Maximum tokens per response
+  restarts_allowed: 10           # Maximum restarts per session
+  system_prompt: "You are a helpful assistant. Provide accurate, factual responses."
+
+# Orchestrator Settings
+orchestrator:
+  enable_parallel_execution: true
+  max_concurrent_tasks: 3
+  task_timeout_seconds: 30
+
+# Logging Settings
+logging:
+  level: "INFO"                  # DEBUG | INFO | WARNING | ERROR
+  destination: "stdout"          # stdout | file | both
+  file_path: "logs/hallucination_delay.log"
+  format: "json"                 # json | text
+  include_timestamps: true
+  include_diagnostics: true
+
+# Metrics Settings (Prometheus-compatible)
+metrics:
+  enabled: true
+  port: 9090
+  endpoint: "/metrics"
+
+# UI Settings
+ui:
+  title: "Hallucination Delay Framework"
+  theme: "light"                 # light | dark
+  show_diagnostics: true         # Show detector diagnostics in UI
+  show_notepad: true             # Show context notepad in UI
+  auto_scroll: true              # Auto-scroll chat messages
+
+# Provider-specific Settings
+providers:
+  ollama:
+    base_url: "http://localhost:11434"
+    timeout: 60
+    
+  openai:
+    api_key_env: "OPENAI_API_KEY"
+    organization: null
+    timeout: 60
+    
+  anthropic:
+    api_key_env: "ANTHROPIC_API_KEY"
+    timeout: 60
+    
+  bedrock:
+    region: "us-east-1"
+    profile: "default"
+
